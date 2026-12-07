@@ -50,6 +50,36 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000 in your browser.
 
+## Contracts (Rust)
+
+The Soroban time-lock will contract lives in `contracts/` (crate
+`heirloom-will`, soroban-sdk 30.0.0). The owner calls `init` with a
+check-in period in days, names beneficiaries and their shares in basis
+points with `add_beneficiary`, and checks in with `heartbeat`, which
+resets the deadline. If the owner goes quiet past the deadline, anyone
+can call `distribute`, which splits the contract's token balance among
+the beneficiaries by share. Shares must total exactly 10_000 basis
+points (100%) at distribution time. The contract is included as source
+only and is NOT yet deployed — there is no contract address anywhere in
+this repo.
+
+```bash
+cd contracts
+cargo test    # unit tests (soroban-sdk testutils)
+cargo check
+cargo build --target wasm32-unknown-unknown --release
+```
+
+## Environment
+
+```bash
+cp .env.example .env
+```
+
+Fill in the values in `.env` (network, Horizon and Soroban RPC URLs, and
+`CONTRACT_ID` once the contract is deployed). `.env` is gitignored and
+must never be committed.
+
 ## Part of the Stellar Soroban set
 
 - Soroban Playground
