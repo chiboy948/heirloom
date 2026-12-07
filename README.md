@@ -6,10 +6,6 @@ A will for your crypto on Stellar. Name who inherits what, pick how often you ch
 
 Heirloom is a will builder for people who hold crypto and want a plan for it. The site walks you through naming beneficiaries, setting each person's share, and choosing a check-in rhythm — then shows, in plain words and on a dated timeline, who gets what and when. Behind it sits a real Soroban contract, `heirloom-will`: it stores the beneficiaries and their shares, watches for your heartbeat check-in, and only releases the funds if the deadline passes without one. The contract is in this repo as source code; it has not been deployed, so there is no contract address yet.
 
-<img src="frontend/assets/logo.svg" alt="Heirloom logo" width="200">
-
-Built by Heirloom.
-
 ## What it does
 
 - Will builder: add beneficiaries (name, Stellar address, share %) with live validation that the shares add up to exactly 100%
@@ -79,3 +75,5 @@ Fill in the values in `.env` (network, Horizon and Soroban RPC URLs, and `CONTRA
 - Raincover
 - Encore
 - Mutual
+
+Built by Heirloom.
