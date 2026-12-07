@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Heirloom is a will for your crypto on Stellar: name your beneficiaries, set your shares, check in now and then, and a Soroban time-lock contract distributes your assets if you ever go quiet.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<title>Heirloom — A Will for Your Crypto on Stellar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="sitehead">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top" aria-label="Heirloom — home">
+      <img src="assets/logo.svg" alt="Heirloom" width="176" height="45">
+    </a>
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="#how">How it works</a>
+      <a href="#builder">Will builder</a>
+      <a href="#contracts">Contracts</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="#builder">Start your will</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> A will for your crypto · Built on Stellar &amp; Soroban</p>
+      <h1>Your crypto, cared for — <em>even when you can&rsquo;t be there.</em></h1>
+      <p class="lede">Heirloom lets you name the people you love, decide who gets what, and set a simple check-in rhythm. If life ever keeps you away longer than you planned, a Soroban time-lock contract carries out your wishes — quietly, exactly as you wrote them.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#builder">Build my will — it takes minutes</a>
+        <a class="hlink" href="#how">See how it works &rsaquo;</a>
+      </div>
+      <p class="hero-note">No wallet needed to plan. No funds move on this page — this is a planning tool; the on-chain will is deployed by a Soroban contract when you choose to set it up.</p>
+    </div>
+    <div class="hero-card" aria-label="An example will at a glance">
+      <div class="hero-card-head">
+        <span class="hero-card-title">The Alvarez family will</span>
+        <span class="badge badge-ok">Active · checked in</span>
+      </div>
+      <ul class="hero-will">
+        <li><span class="hw-name">Mara — daughter</span><span class="hw-share">50%</span><span class="hw-bar"><span style="width:50%"></span></span></li>
+        <li><span class="hw-name">Jonas — son</span><span class="hw-share">30%</span><span class="hw-bar"><span style="width:30%"></span></span></li>
+        <li><span class="hw-name">Rosa — sister</span><span class="hw-share">20%</span><span class="hw-bar"><span style="width:20%"></span></span></li>
+      </ul>
+      <div class="hero-checkin">
+        <div>
+          <span class="hc-label">Next check-in due</span>
+          <strong id="heroDueDate">—</strong>
+        </div>
+        <div class="hc-right">
+          <span class="hc-label">Check-in every</span>
+          <strong>90 days</strong>
+        </div>
+      </div>
+      <p class="hero-card-foot">Illustrative example — not a real will, and not real funds.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<section class="strip">
+  <div class="wrap strip-inner">
+    <div class="strip-item">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+      <span><strong>Your wishes, in code</strong>Beneficiaries and shares live in the contract — not in a drawer.</span>
+    </div>
+    <div class="strip-item">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+      <span><strong>You stay in control</strong>One check-in resets the clock. Nothing moves while you&rsquo;re here.</span>
+    </div>
+    <div class="strip-item">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <span><strong>Built for family</strong>Plain language first. No jargon your loved ones have to decode.</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">How it works</p>
+      <h2>Four quiet steps between you and peace of mind</h2>
+      <p class="sub">No lawyers&rsquo; office, no safe-deposit box, no one guessing what you would have wanted. Just a clear plan, written down where it can&rsquo;t be lost.</p>
+    </div>
+    <div class="howgrid">
+      <article class="howcard">
+        <span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-3.6 3.9-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/></svg></span>
+        <span class="how-num">Step 1</span>
+        <h3>Name your people</h3>
+        <p>Add each beneficiary with their Stellar address and the share of your estate they should receive. Shares always add up to 100% — the builder won&rsquo;t let you finish until they do.</p>
+      </article>
+      <article class="howcard">
+        <span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+        <span class="how-num">Step 2</span>
+        <h3>Pick your rhythm</h3>
+        <p>Choose how often you&rsquo;ll check in — every 30, 90, 180 or 365 days. A check-in is one small action that says &ldquo;I&rsquo;m still here.&rdquo; Pick a rhythm you can honestly keep.</p>
+      </article>
+      <article class="howcard">
+        <span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z"/><path d="M12 8v6M9 11h6"/></svg></span>
+        <span class="how-num">Step 3</span>
+        <h3>Your will waits, patiently</h3>
+        <p>The plan is stored in a Soroban time-lock contract on Stellar. While you keep checking in, nothing happens — your assets stay exactly where they are, entirely yours.</p>
+      </article>
+      <article class="howcard">
+        <span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v10M12 13l-4-4M12 13l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+        <span class="how-num">Step 4</span>
+        <h3>If you go quiet, it acts</h3>
+        <p>Miss your check-in, and a short grace period begins. If it passes with no word from you, anyone can call the contract&rsquo;s distribution function and your assets go to your beneficiaries, in the shares you chose.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WILL BUILDER -->
+<section class="section section-tint" id="builder">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Will builder</p>
+      <h2>Write your will in plain language</h2>
+      <p class="sub">Add your beneficiaries, set their shares, choose your check-in rhythm. The summary below is yours to keep, share with family, or take to a lawyer.</p>
+      <p class="plan-note"><strong>A planning tool.</strong> This builder does not create a legal will, deploy a contract, or move any funds. The real on-chain will is deployed by a Soroban time-lock contract — see <a href="#contracts">how the mechanism works</a>.</p>
+    </div>
+
+    <div class="builder-grid">
+      <div class="card builder-form-card">
+        <h3>1 · Your beneficiaries</h3>
+        <p class="sub">Who should receive your Stellar assets? Add at least one person. Shares must total exactly 100%.</p>
+
+        <div id="beneficiaryList" class="beneficiaries"></div>
+
+        <div class="add-form">
+          <label for="benName">Name</label>
+          <input id="benName" type="text" placeholder="e.g. Mara Alvarez" autocomplete="off">
+          <label for="benAddress">Stellar address</label>
+          <input id="benAddress" class="mono" type="text" placeholder="G… (56 characters)" autocomplete="off" spellcheck="false">
+          <label for="benShare">Share of the estate (%)</label>
+          <input id="benShare" type="number" min="1" max="100" step="1" placeholder="e.g. 50">
+          <p class="field-hint">A Stellar address starts with G and is 56 characters long. You can find anyone&rsquo;s address in their wallet or on <a href="https://stellar.expert/explorer/public" target="_blank" rel="noopener">Stellar Expert</a>.</p>
+          <button class="btn btn-secondary" id="addBenBtn" type="button">+ Add beneficiary</button>
+          <p class="errbox" id="addBenErr" role="alert" hidden></p>
+        </div>
+
+        <div class="total-row" id="totalRow">
+          <span>Total shares</span>
+          <strong><span id="totalShares">0</span>% <span class="total-state" id="totalState">— add beneficiaries to reach 100%</span></strong>
+        </div>
+
+        <h3 class="builder-step">2 · Your check-in rhythm</h3>
+        <p class="sub">How often will you check in to show you&rsquo;re still here?</p>
+        <div class="period-pills" role="radiogroup" aria-label="Check-in period">
+          <button type="button" class="pill" data-days="30">Every 30 days</button>
+          <button type="button" class="pill active" data-days="90">Every 90 days</button>
+          <button type="button" class="pill" data-days="180">Every 180 days</button>
+          <button type="button" class="pill" data-days="365">Every 365 days</button>
+        </div>
+
+        <h3 class="builder-step">3 · Approximate estate value</h3>
+        <p class="sub">An estimate, so the summary can show what each person would receive. Nothing here is read from a wallet.</p>
+        <div class="value-row">
+          <div class="value-field">
+            <label for="estateValue">Estimated value</label>
+            <input id="estateValue" type="number" min="0" step="any" value="10000">
+          </div>
+          <div class="value-field">
+            <label for="estateAsset">Asset</label>
+            <select id="estateAsset">
+              <option value="XLM" selected>XLM</option>
+              <option value="USDC">USDC</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn-block" id="generateBtn" type="button">Generate my will summary</button>
+        <p class="errbox" id="generateErr" role="alert" hidden></p>
+      </div>
+
+      <div class="card summary-card" id="summaryCard">
+        <h3>Your will summary</h3>
+        <div id="summaryEmpty" class="summary-empty">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6V2z"/><path d="M14 2v6h6M9 12h6M9 16h6"/></svg>
+          <p>Your summary will appear here once your shares total 100% and you generate it.</p>
+          <p class="sub">Add beneficiaries above, then choose &ldquo;Generate my will summary&rdquo;.</p>
+        </div>
+        <div id="summaryBody" hidden>
+          <p class="summary-intro" id="summaryIntro"></p>
+          <table class="summary-table">
+            <thead><tr><th>Beneficiary</th><th>Share</th><th>Receives (approx.)</th></tr></thead>
+            <tbody id="summaryRows"></tbody>
+          </table>
+          <h4>What happens, and when</h4>
+          <ol class="timeline" id="timelineList"></ol>
+          <div class="checkin-box">
+            <div>
+              <span class="hc-label">Last check-in</span>
+              <strong id="lastCheckin">—</strong>
+            </div>
+            <div>
+              <span class="hc-label">Next check-in due</span>
+              <strong id="nextDue">—</strong>
+            </div>
+            <button class="btn btn-secondary btn-small" id="checkinBtn" type="button">Check in now</button>
+          </div>
+          <p class="checkin-note" id="checkinNote">Checking in resets the countdown from today. In this demo the date is kept on this page only.</p>
+          <p class="sub summary-fineprint">Illustrative summary only. Amounts are computed from the estimate you entered — they are not live balances, and no funds move. A real will also needs the legal steps in your jurisdiction: signing, witnesses, and any notarisation your state requires.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTRACTS / MECHANISM -->
+<section class="section" id="contracts">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Contracts</p>
+      <h2>How the time-lock actually works</h2>
+      <p class="sub">No mystery, no black box. Three small pieces of on-chain logic, and your assets only move when the rules you set say so.</p>
+    </div>
+
+    <div class="mech-grid">
+      <article class="mech-card">
+        <span class="mech-num">01</span>
+        <h3>The will, stored on-chain</h3>
+        <p>When you deploy your will, a Soroban contract records three things: your beneficiaries&rsquo; Stellar addresses, each person&rsquo;s share, and your check-in period. That record is public, tamper-resistant, and changeable only by you.</p>
+        <p class="mono-line"><span class="mono">set_beneficiaries(addresses, shares)</span> · <span class="mono">set_checkin_period(days)</span></p>
+      </article>
+      <article class="mech-card">
+        <span class="mech-num">02</span>
+        <h3>The heartbeat</h3>
+        <p>Every time you check in, the contract stamps the current ledger time as your last sign of life. That single timestamp is the whole mechanism — as long as it stays fresh, the will simply waits.</p>
+        <p class="mono-line"><span class="mono">check_in() → last_checkin = now</span></p>
+      </article>
+      <article class="mech-card">
+        <span class="mech-num">03</span>
+        <h3>Distribution, only after the deadline</h3>
+        <p>Once your check-in period plus a 30-day grace period has passed with no check-in, anyone may call the distribution function. The contract then sends each beneficiary their share — no executor, no court, no waiting on paperwork.</p>
+        <p class="mono-line"><span class="mono">distribute() — callable only after deadline</span></p>
+      </article>
+    </div>
+
+    <div class="card assets-card">
+      <h3>The assets your will would distribute</h3>
+      <p class="sub">A will on Stellar distributes real Stellar assets. The two assets below are the Stellar Asset Contracts (SACs) for XLM and USDC — verified, deployed contracts you can inspect on Stellar Expert. Your will&rsquo;s own time-lock contract does not exist yet as a deployed contract, so it is presented here as the mechanism above — never with an invented address.</p>
+      <div class="asset-table-wrap">
+        <table class="asset-table">
+          <thead><tr><th>Asset</th><th>Network</th><th>Stellar Asset Contract</th><th></th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>XLM</strong><span class="asset-sub">Stellar Lumens</span></td>
+              <td><span class="net-badge net-test">Testnet</span></td>
+              <td><a class="mono" href="https://stellar.expert/explorer/testnet/contract/CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC" target="_blank" rel="noopener">CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC</a></td>
+              <td><a href="https://stellar.expert/explorer/testnet/contract/CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC" target="_blank" rel="noopener">View &rsaquo;</a></td>
+            </tr>
+            <tr>
+              <td><strong>XLM</strong><span class="asset-sub">Stellar Lumens</span></td>
+              <td><span class="net-badge net-main">Mainnet</span></td>
+              <td><a class="mono" href="https://stellar.expert/explorer/public/contract/CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA" target="_blank" rel="noopener">CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA</a></td>
+              <td><a href="https://stellar.expert/explorer/public/contract/CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA" target="_blank" rel="noopener">View &rsaquo;</a></td>
+            </tr>
+            <tr>
+              <td><strong>USDC</strong><span class="asset-sub">USD Coin</span></td>
+              <td><span class="net-badge net-test">Testnet</span></td>
+              <td><a class="mono" href="https://stellar.expert/explorer/testnet/contract/CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA" target="_blank" rel="noopener">CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA</a></td>
+              <td><a href="https://stellar.expert/explorer/testnet/contract/CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA" target="_blank" rel="noopener">View &rsaquo;</a></td>
+            </tr>
+            <tr>
+              <td><strong>USDC</strong><span class="asset-sub">USD Coin</span></td>
+              <td><span class="net-badge net-main">Mainnet</span></td>
+              <td><a class="mono" href="https://stellar.expert/explorer/public/contract/CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75" target="_blank" rel="noopener">CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75</a></td>
+              <td><a href="https://stellar.expert/explorer/public/contract/CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75" target="_blank" rel="noopener">View &rsaquo;</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub" style="margin-bottom:0">Sources: the Stellar Asset Contracts above are the canonical SAC deployments listed in Stellar&rsquo;s documentation and verifiable on <a href="https://stellar.expert" target="_blank" rel="noopener">Stellar Expert</a>. No other contract address appears on this page, because no other contract in this design has been deployed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section section-tint" id="faq">
+  <div class="wrap narrow">
+    <div class="section-head">
+      <p class="kicker">FAQ</p>
+      <h2>Questions families actually ask</h2>
+    </div>
+    <div class="faq-list">
+      <details open>
+        <summary>What happens if I check in late — but before the grace period ends?</summary>
+        <p>Nothing at all. A late check-in still counts: the moment you check in, the clock resets and the will goes back to waiting. Distribution can only happen after your full check-in period <em>plus</em> the 30-day grace period has passed with no check-in.</p>
+      </details>
+      <details>
+        <summary>Can I change my beneficiaries or their shares later?</summary>
+        <p>Yes — while you are alive and checking in, the will is yours to update. You can add or remove beneficiaries and change shares at any time, and the contract records the new version. Only the latest version can ever be distributed.</p>
+      </details>
+      <details>
+        <summary>What if a beneficiary loses access to their wallet?</summary>
+        <p>Their share is sent to the Stellar address in your will, so a lost wallet means a lost share unless they recover it. That is why it matters to use current addresses and to tell your beneficiaries — in plain language, outside the contract — that they are named and where their recovery phrase is kept.</p>
+      </details>
+      <details>
+        <summary>Does Heirloom replace a legal will?</summary>
+        <p>No. Heirloom is a way to make sure your crypto reaches the right people; it does not replace a legally valid will for everything else you own. Crypto has its own rules in every jurisdiction, so take your Heirloom summary to a lawyer and fold it into your formal estate plan.</p>
+      </details>
+      <details>
+        <summary>Who can trigger the distribution?</summary>
+        <p>Anyone — a family member, a friend, or a beneficiary — can call the distribution function once the deadline has passed. The contract checks the deadline itself, so no one can trigger it early, and no single person is put in charge of your estate.</p>
+      </details>
+      <details>
+        <summary>What if I&rsquo;m just travelling, or offline for a while?</summary>
+        <p>Choose a check-in period with real life in mind. If you travel for months at a time, 180 or 365 days is a kinder choice than 30. And remember: the 30-day grace period after the deadline is there precisely for the &ldquo;I was offline&rdquo; case.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING CTA -->
+<section class="section cta-band">
+  <div class="wrap narrow cta-inner">
+    <h2>The kindest thing you can leave behind is a clear plan.</h2>
+    <p>It takes minutes to write down who matters and what they should receive. Your family will be glad you did — whenever they need it.</p>
+    <a class="btn" href="#builder">Build my will</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <img src="assets/logo.svg" alt="Heirloom" width="150" height="38">
+      <p>Built by Heirloom.</p>
+      <p class="foot-sub">Heirloom is part of the Stellar Soroban set — ten small sites exploring what Soroban can do on Stellar.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Footer navigation">
+      <a href="#how">How it works</a>
+      <a href="#builder">Will builder</a>
+      <a href="#contracts">Contracts</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <p class="foot-fine">Heirloom is a planning tool and an educational demonstration. It does not create a legal will, deploy a contract, or move funds. The Stellar Asset Contract addresses on this page are real and verifiable on Stellar Expert; the will time-lock contract is described as a mechanism because it has not been deployed. Always confirm important decisions with a qualified estate-planning professional.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

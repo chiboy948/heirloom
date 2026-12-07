@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="56" viewBox="0 0 220 56" role="img" aria-label="Heirloom logo">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Shield mark -->
+    <path d="M28 4 L48 11 V28 C48 41 39 49 28 53 C17 49 8 41 8 28 V11 Z" fill="#162B47" stroke="#162B47" stroke-width="2"/>
+    <path d="M28 9.5 L43 15 V28 C43 38 36.5 44.5 28 48 C19.5 44.5 13 38 13 28 V15 Z" fill="none" stroke="#E9DFC8" stroke-width="1.2" opacity="0.55"/>
+    <!-- Tree inside the shield -->
+    <path d="M28 40 V24" stroke="#E9DFC8" stroke-width="2"/>
+    <path d="M28 30 C28 24 24 20 19 20 C19 25 22 29 28 30 Z" fill="#C9A227"/>
+    <path d="M28 27 C28 21 32 17 37 17 C37 22 34 26 28 27 Z" fill="#C9A227"/>
+    <path d="M28 24 C28 19 25.5 15.5 22 14.5 C22 18.5 24.5 22 28 24 Z" fill="#8FA98A"/>
+    <path d="M28 22 C28 17 30.5 13.5 34 12.5 C34 16.5 31.5 20 28 22 Z" fill="#8FA98A"/>
+    <path d="M20 42.5 H36" stroke="#C9A227" stroke-width="2"/>
+  </g>
+  <text x="60" y="36" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="27" font-weight="600" fill="#162B47" letter-spacing="0.01em">Heirloom</text>
+</svg>
